@@ -21,36 +21,59 @@ Uygulama da 3 adet metot bulunmaktadır.
 Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında kullanılır. Virman sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
 
 ### Virman Sınıfı
-<b>Date</b> : İşlem tarih bilgisi. (Ör: 2017-05-04)
-<b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)
-<b>AuthCode</b> : İşlem tipi bilgisi (Ör: Virman)
-<b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli İşBankası>Garanti Virman İşlemi)
-<b>VirmanLines</b> : Virman işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.
+<b>Date</b> : İşlem tarih bilgisi. (Ör: 2017-05-04)<br>
+<b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)<br>
+<b>AuthCode</b> : İşlem tipi bilgisi (Ör: Virman)<br>
+<b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli İşBankası>Garanti Virman İşlemi)<br>
+<b>VirmanLines</b> : Virman işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
-<b>VirmanLines Sınıfı</b>
-<b>BankAccCode</b> : Banka hesap bilgisi. (Ör: 01    001) - (String)
-<b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: İşbankası > Garanti Virman) - (String)
-<b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)
-<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)
-<b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)
-<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)
+<b>VirmanLines Sınıfı</b><br>
+<b>BankAccCode</b> : Banka hesap bilgisi. (Ör: 01    001) - (String)<br>
+<b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: İşbankası > Garanti Virman) - (String)<br>
+<b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
+<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
+<b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
+<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)<br><br><br>
 
 ### 3- CreateHavaleEft(HavaleEft havaleEft)
 Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmasında kullanılır. HavaleEft sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
 
 ### HavaleEft Sınıfı
 
-<b>Date</b> : İşlem tarih bilgisi. (Ör: 2017-05-04)
-<b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)
-<b>AuthCode</b> : İşlem tipi bilgisi (Ör: GELEN HAVALE)
-<b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli Gelen Havale İşlemi)
-<b>HavaleEftLines</b> : Havale & EFT işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.
+<b>Date</b> : İşlem tarih bilgisi. (Ör: 2017-05-04)<br>
+<b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)<br>
+<b>AuthCode</b> : İşlem tipi bilgisi (Ör: GELEN HAVALE)<br>
+<b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli Gelen Havale İşlemi)<br>
+<b>HavaleEftLines</b> : Havale & EFT işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
-<b>HavaleEftLines Sınıfı</b>
-<b>BankAccCode</b> : Banka hesap bilgisi. (Ör: 01    001) - (String)
-<b>ArpCode</b> : LOGO Cari kod bilgisi. (Ör: 120-01002)
-<b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: Gelen Havale İşlemi) - (String)
-<b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)
-<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)
-<b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)
-<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)
+<b>HavaleEftLines Sınıfı</b><br>
+<b>BankAccCode</b> : Banka hesap bilgisi. (Ör: 01    001) - (String)<br>
+<b>ArpCode</b> : LOGO Cari kod bilgisi. (Ör: 120-01002)<br>
+<b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: Gelen Havale İşlemi) - (String)<br>
+<b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
+<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
+<b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
+<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)<br>
+
+## Uygulama Örnekleri
+
+### CheckApi()
+
+<b>Headers</b><br>
+Host: http://localhost:81/api/Logo/CheckApi<br>
+Content-Type: application/json<br>
+Authorization: Basic YW50c29mdA==<br><br>
+
+<b>Result</b><br>
+status: 200 OK<br>
+Pragma: no-cache<br>
+Date: Thu, 04 May 2017 16:31:34 GMT<br>
+Server: Microsoft-IIS/8.5<br>
+X-AspNet-Version: 4.0.30319<br>
+X-Powered-By: ASP.NET<br>
+Content-Type: application/json; charset=utf-8<br>
+Cache-Control: no-cache<br>
+Content-Length: 42<br>
+Expires: -1<br>
+
+{"Code":1,"Message":"Success","FicheNo":0}<br>
