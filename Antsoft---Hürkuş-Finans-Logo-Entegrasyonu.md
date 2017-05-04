@@ -77,3 +77,26 @@ Content-Length: 42<br>
 Expires: -1<br>
 
 {"Code":1,"Message":"Success","FicheNo":0}<br>
+
+### CreateVirman(Virman virman)
+
+<b>Headers</b><br>
+Host: http://localhost:81/api/Logo/CheckApi<br>
+Content-Type: application/json<br>
+Authorization: Basic YW50c29mdA==<br><br>
+
+<b>Body</b><br>
+{
+  "Virman": [{
+    "id": 1,
+    "logo_id": 1,
+    "details": [{
+      "id": 1,
+      "invoice_id": 1,
+      "amount": 100,
+      "amount_verified": 100,
+      "cost_num": "foo",
+      "description": "Description"
+    }]
+  }]
+}
