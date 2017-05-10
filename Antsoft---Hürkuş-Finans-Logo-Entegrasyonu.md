@@ -33,7 +33,7 @@ Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında 
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
 <b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
-<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)<br><br><br>
+
 
 ### 3- CreateHavaleEft(HavaleEft havaleEft)
 Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmasında kullanılır. HavaleEft sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
@@ -51,9 +51,9 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>ArpCode</b> : LOGO Cari kod bilgisi. (Ör: 120-01002)<br>
 <b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: Gelen Havale İşlemi) - (String)<br>
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
-<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
+<b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit = 0, Credit = 1) - (Enum)<br>
 <b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
-<b>TcXrate</b> : Döviz kuru bilgisi. TL dışında bir para biriminden yapılmışsa işlem, işlemin tabi tutulduğu zamana ait TL karşılığının bilgisi. (Ör: 4.068400)<br>
+
 
 ## Uygulama Örnekleri
 
@@ -77,26 +77,85 @@ Content-Length: 42<br>
 Expires: -1<br>
 
 {"Code":1,"Message":"Success","FicheNo":0}<br>
-
+<br>
 ### CreateVirman(Virman virman)
 
 <b>Headers</b><br>
-Host: http://localhost:81/api/Logo/CheckApi<br>
+Host: http://localhost:81/api/Logo/CheckVirman<br>
 Content-Type: application/json<br>
 Authorization: Basic YW50c29mdA==<br><br>
 
 <b>Body</b><br>
-{
-  "Virman": [{
-    "id": 1,
-    "logo_id": 1,
-    "details": [{
-      "id": 1,
-      "invoice_id": 1,
-      "amount": 100,
-      "amount_verified": 100,
-      "cost_num": "foo",
-      "description": "Description"
-    }]
-  }]
+{<br>
+	"Date": "2017-05-05",<br>
+	"AuxilCode": "GÜLŞAH",<br>
+	"AuthCode": "VİRMAN",<br>
+	"Description": "23/01 VİRMAN BURGANBANK",<br>
+	"Lines": [{<br>
+		"BankAccCode": "06    01 002",<br>
+		"Description": "DENİZBANK EFT",<br>
+		"Currency": "TRY",<br>
+		"DebitOrCredit": 0,<br>
+		"Amount": 2034200<br>
+	}, {<br>
+		"BankAccCode": "05    01   001",<br>
+		"Description": "HALKBANK EFT",<br>
+		"Currency": "TRY",<br>
+		"DebitOrCredit": 1,<br>
+		"Amount": 2034200<br>
+	}]<br>
+}<br>
+
+<b>Response</b><br>
+status: 200 OK<br>
+Pragma: no-cache<br>
+Date: Wed, 10 May 2017 11:32:58 GMT<br>
+Server: Microsoft-IIS/10.0<br>
+X-AspNet-Version: 4.0.30319<br>
+X-Powered-By: ASP.NET<br>
+Content-Type: application/json; charset=utf-8<br>
+Cache-Control: no-cache<br>
+X-SourceFiles: =?UTF-8?B?QzpcVXNlcnNcTUVITUVUXERvY3VtZW50c1xWaXN1YWwgU3R1ZGlvIDIwMTJcUHJvamVjdHNcSHVya3VzXEh1cmt1c0ZpbmFuc1dlYkFwaVxIdXJrdXNGaW5hbnNXZWJBcGlcYXBpXExvZ29cQ3JlYXRlVmlybWFu?=<br>
+Content-Length: 43<br>
+Expires: -1<br>
+<br>
+{"Code":1,"Message":"Success","FicheNo":19}<br>
+
+<br>
+### CreateHavaleEft(HavaleEft fis)
+
+<b>Headers</b><br>
+Host: http://localhost:81/api/Logo/CreateHavaleEft<br>
+Content-Type: application/json<br>
+Authorization: Basic YW50c29mdA==<br><br>
+
+<b>Body</b><br>
+{<br>
+	"Date": "2017-05-09",<br>
+	"AuxilCode": "GÜLŞAH",<br>
+	"AuthCode": "GELEN",<br>
+	"Description": "23/01 GELEN HAVALELER AKBANK",<br>
+	"Lines": [{<br>
+		"BankAccCode": "01    001",<br>
+		"ArpCode": "120-01002",<br>
+		"Description": "GELEN HAVALE",<br>
+		"Currency": "TRY",<br>
+		"DebitOrCredit": 0,<br>
+		"Amount": 3943024.12
+	}]
 }
+
+<b>Response</b><br>
+status: 200 OK<br>
+Pragma: no-cache<br>
+Date: Wed, 10 May 2017 11:39:24 GMT<br>
+Server: Microsoft-IIS/10.0<br>
+X-AspNet-Version: 4.0.30319<br>
+X-Powered-By: ASP.NET<br>
+Content-Type: application/json; charset=utf-8<br>
+Cache-Control: no-cache<br>
+X-SourceFiles: =?UTF-8?B?QzpcVXNlcnNcTUVITUVUXERvY3VtZW50c1xWaXN1YWwgU3R1ZGlvIDIwMTJcUHJvamVjdHNcSHVya3VzXEh1cmt1c0ZpbmFuc1dlYkFwaVxIdXJrdXNGaW5hbnNXZWJBcGlcYXBpXExvZ29cQ3JlYXRlSGF2YWxlRWZ0?= <br>
+Content-Length: 43<br>
+Expires: -1<br>
+<br>
+{"Code":1,"Message":"Success","FicheNo":20}<br>
