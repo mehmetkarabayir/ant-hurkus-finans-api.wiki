@@ -28,7 +28,7 @@ Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında 
 <b>VirmanLines</b> : Virman işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>VirmanLines Sınıfı</b><br>
-<b>FinanceAccountId</b> : Hürkuş Finans programında tutulan hesap bilgisine ait tekil numara. (ID) - (Int)<br>
+<b>FinanceAccountId</b> : Hürkuş Finans programında tutulan banka hesap bilgisine ait tekil numara. (ID) - (Int)<br>
 <b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: İşbankası > Garanti Virman) - (String)<br>
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
@@ -47,8 +47,8 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>HavaleEftLines</b> : Havale & EFT işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>HavaleEftLines Sınıfı</b><br>
-<b>FinanceAccountId</b> : Hürkuş Finans programında tutulan tekil numara. (ID) - (Int)<br>
-<b>ArpCode</b> : LOGO Cari kod bilgisi. (Ör: 120-01002)<br>
+<b>FinanceAccountId</b> : Hürkuş Finans programında tutulan tekil numara bilgisi. (ID) - (Int)<br>
+<b>ArpCode</b> : Hürkuş Finans programında tutulan Cari kod'a ait tekil numara bilgisi. (ID) (Ör: 1265) - (Int) <br>
 <b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: Gelen Havale İşlemi) - (String)<br>
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit = 0, Credit = 1) - (Enum)<br>
@@ -92,13 +92,13 @@ Authorization: Basic YW50c29mdA==<br><br>
 	"AuthCode": "VİRMAN",<br>
 	"Description": "23/01 VİRMAN BURGANBANK",<br>
 	"Lines": [{<br>
-		"FinanceAccountId": "101",<br>
+		"FinanceAccountId": 101,<br>
 		"Description": "DENİZBANK EFT",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 0,<br>
 		"Amount": 2034200<br>
 	}, {<br>
-		"FinanceAccountId": "103",<br>
+		"FinanceAccountId": 103,<br>
 		"Description": "HALKBANK EFT",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 1,<br>
@@ -136,8 +136,8 @@ Authorization: Basic YW50c29mdA==<br><br>
 	"AuthCode": "GELEN",<br>
 	"Description": "23/01 GELEN HAVALELER AKBANK",<br>
 	"Lines": [{<br>
-		"FinanceAccountId": "118",<br>
-		"ArpCode": "120-01002",<br>
+		"FinanceAccountId": 118,<br>
+		"ArpCode": 1265,<br>
 		"Description": "GELEN HAVALE",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 0,<br>
