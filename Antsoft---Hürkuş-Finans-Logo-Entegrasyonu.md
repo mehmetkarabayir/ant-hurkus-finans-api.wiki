@@ -14,7 +14,7 @@ Uygulama Basic-Authentication mantığı ile çalışmaktadır. Metotlara "Autho
 
 Uygulama da 3 adet metot bulunmaktadır.
 
-### 1- CheckApi()
+### 1- ApiCheck()
 "GET" metodu ile çalışır. Uygulamanın alive "çalışıyor" olduğunun bilgisini geri döner. Herhangi bir ekstra işlemi yoktur.
 
 ### 2- CreateVirman(Virman virman)
@@ -57,7 +57,7 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 
 ## Uygulama Örnekleri
 
-### CheckApi()
+### ApiCheck()
 
 <b>Headers</b><br>
 Host: http://localhost:81/api/Logo/CheckApi<br>
