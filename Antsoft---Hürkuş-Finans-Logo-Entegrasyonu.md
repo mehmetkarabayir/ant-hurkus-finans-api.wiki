@@ -48,7 +48,7 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 
 <b>HavaleEftLines Sınıfı</b><br>
 <b>FinanceAccountId</b> : Hürkuş Finans programında tutulan tekil numara bilgisi. (ID) - (Int)<br>
-<b>ArpCode</b> : Hürkuş Finans programında tutulan Cari kod'a ait tekil numara bilgisi. (ID) (Ör: 1265) - (Int) <br>
+<b>ArpCodeId</b> : Hürkuş Finans programında tutulan Cari kod'a ait tekil numara bilgisi. (ID) (Ör: 1265) - (Int) <br>
 <b>Description</b> : İşlem satırına ait detay (açıklama) bilgisi (Ör: Gelen Havale İşlemi) - (String)<br>
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit = 0, Credit = 1) (Debit = Gelen Havale , Credit = Gönderilen Havale) - (Enum)<br>
