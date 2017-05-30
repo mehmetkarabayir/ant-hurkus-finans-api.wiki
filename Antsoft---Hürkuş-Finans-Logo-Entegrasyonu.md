@@ -25,6 +25,7 @@ Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında 
 <b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)<br>
 <b>AuthCode</b> : İşlem tipi bilgisi (Ör: Virman)<br>
 <b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli İşBankası>Garanti Virman İşlemi)<br>
+<b>FinanceFicheType</b> : Talimat adı. <br>
 <b>VirmanLines</b> : Virman işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>VirmanLines Sınıfı</b><br>
