@@ -63,6 +63,7 @@ Uygulama arayüzüne aktarılacak olan Hürkuş Hesap Bilgileri oluşturulmasın
 
 <b>AccountId</b> : Hesap kodu bilgisi. Sizin finans programında tutmuş olduğunuz ID değeriniz. (Ör: 1512) <br>
 <b>AccountDefinition</b> : Hesap açıklaması bilgisi. Karolin hanımların eşleştirme yapabilmeleri için hesabı anlatan açıklama bilgisi (Ör: ING Bank İstanbul Dudullu, MNG Kargo A.Ş. v.s.)<br>
+<b>AccountType</b> : M=Müşteri , B=Banka<br>
 
 
 ## Uygulama Örnekleri
