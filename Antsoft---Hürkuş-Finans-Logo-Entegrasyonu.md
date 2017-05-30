@@ -54,6 +54,14 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit = 0, Credit = 1) (Debit = Gelen Havale , Credit = Gönderilen Havale) - (Enum)<br>
 <b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
 
+### 4- CreateFinanceLogoRelation(FinanceLogoRel item)
+Uygulama arayüzüne aktarılacak olan Hürkuş Hesap Bilgileri oluşturulmasında kullanılır. FinanceLogoRel sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
+
+### FinanceLogoRel Sınıfı
+
+<b>AccountId</b> : Hesap kodu bilgisi. Sizin finans programında tutmuş olduğunuz ID değeriniz. (Ör: 1512) <br>
+<b>AccountDefinition</b> : Hesap açıklaması bilgisi. Karolin hanımların eşleştirme yapabilmeleri için hesabı anlatan açıklama bilgisi (Ör: ING Bank İstanbul Dudullu, MNG Kargo A.Ş. v.s.)<br>
+
 
 ## Uygulama Örnekleri
 
@@ -159,3 +167,30 @@ Content-Length: 43<br>
 Expires: -1<br>
 <br>
 {"Code":1,"Message":"Success","FicheNo":20}<br>
+
+### CreateFinanceLogoRelation()
+
+<b>Headers</b><br>
+Host: http://localhost:81/api/Logo/CreateFinanceLogoRelation<br>
+Content-Type: application/json<br>
+Authorization: Basic YW50c29mdA==<br><br>
+
+<b>Body</b><br>
+{<br>
+	"AccountId": 1512,<br>
+	"AccountDefinition": "ING Bank İstanbul Dudullu"<br>
+}<br>
+<b>Result</b><br>
+status: 200 OK<br>
+Pragma: no-cache<br>
+Date: Thu, 04 May 2017 16:31:34 GMT<br>
+Server: Microsoft-IIS/8.5<br>
+X-AspNet-Version: 4.0.30319<br>
+X-Powered-By: ASP.NET<br>
+Content-Type: application/json; charset=utf-8<br>
+Cache-Control: no-cache<br>
+Content-Length: 42<br>
+Expires: -1<br>
+
+{"Code":1,"Message":"Success","FicheNo":0}<br>
+<br>
