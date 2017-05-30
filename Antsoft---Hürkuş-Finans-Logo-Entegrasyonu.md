@@ -45,6 +45,7 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>AuxilCode</b> : İşlemi yapan kullanıcı bilgisi. (Ör: Karolin)<br>
 <b>AuthCode</b> : İşlem tipi bilgisi (Ör: GELEN HAVALE)<br>
 <b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli Gelen Havale İşlemi)<br>
+<b>FinanceFicheType</b> : Talimat adı.<br>
 <b>HavaleEftLines</b> : Havale & EFT işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>HavaleEftLines Sınıfı</b><br>
