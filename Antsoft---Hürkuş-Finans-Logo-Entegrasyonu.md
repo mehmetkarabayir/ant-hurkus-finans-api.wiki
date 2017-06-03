@@ -34,6 +34,7 @@ Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında 
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit, Credit) - (Enum)<br>
 <b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
+<b>RefBankId</b> : Hürkuş Finans programında tutulan Banka Id bilgisi (Int) <br>
 
 
 ### 3- CreateHavaleEft(HavaleEft havaleEft)
@@ -55,6 +56,7 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>Currency</b> : Döviz tipi bilgisi (Ör: EUR, USD, TRY) - (String)<br>
 <b>DebitOrCredit</b> : Enum tipinde veri tutar. (Ör: Debit = 0, Credit = 1) (Debit = Gelen Havale , Credit = Gönderilen Havale) - (Enum)<br>
 <b>Amount</b> : İşlem tutarı bilgisi. (Ör: 3943024.12) - (Double)<br>
+<b>RefBankId</b> : Hürkuş Finans programında tutulan Banka Id bilgisi. <br>
 
 ### 4- CreateFinanceLogoRelation(FinanceLogoRel item)
 Uygulama arayüzüne aktarılacak olan Hürkuş Hesap Bilgileri oluşturulmasında kullanılır. FinanceLogoRel sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
@@ -107,13 +109,15 @@ Authorization: Basic YW50c29mdA==<br><br>
 		"Description": "DENİZBANK EFT",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 0,<br>
-		"Amount": 2034200<br>
+		"Amount": 2034200,<br>
+                "RefBankId": 13
 	}, {<br>
 		"FinanceAccountId": 103,<br>
 		"Description": "HALKBANK EFT",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 1,<br>
-		"Amount": 2034200<br>
+		"Amount": 2034200,<br>
+                "RefBankId": 14
 	}]<br>
 }<br>
 
@@ -152,7 +156,8 @@ Authorization: Basic YW50c29mdA==<br><br>
 		"Description": "GELEN HAVALE",<br>
 		"Currency": "TRY",<br>
 		"DebitOrCredit": 0,<br>
-		"Amount": 3943024.12
+		"Amount": 3943024.12,<br>
+                "RefBankId": 13<br>
 	}]
 }
 
