@@ -67,6 +67,14 @@ Uygulama arayüzüne aktarılacak olan Hürkuş Hesap Bilgileri oluşturulmasın
 <b>AccountDefinition</b> : Hesap açıklaması bilgisi. Karolin hanımların eşleştirme yapabilmeleri için hesabı anlatan açıklama bilgisi (Ör: ING Bank İstanbul Dudullu, MNG Kargo A.Ş. v.s.)<br>
 <b>AccountType</b> : M=Müşteri , B=Banka<br>
 
+### 4- CreateBankLogoRelation(BankLogoRel item)
+Uygulama arayüzüne aktarılacak olan Hürkuş Banka Bilgileri oluşturulmasında kullanılır. BankaLogoRel sınıfı türünden veri bekler. Uygulamayı çağıran taraftan gelecek content-type bilgisine bağlı olarak XML ve JSON geri dönüşler yapabilir, aynı şekilde bu tiplerde gönderilen verileri kabul edebilir. Örnekleri JSON olarak veriyor olacağız.
+
+### BankLogoRel Sınıfı
+<b>RefBankId</b>: Hürkuş Finans programı tarafında tutulan Banka ID bilgisi. Tekil Bilgi. (int) <br>
+<b>BankDefinition</b>: Banka adı bilgisi. (string) <br>
+
+
 
 ## Uygulama Örnekleri
 
@@ -187,6 +195,34 @@ Authorization: Basic YW50c29mdA==<br><br>
 {<br>
 	"AccountId": 1512,<br>
 	"AccountDefinition": "ING Bank İstanbul Dudullu"<br>
+}<br>
+<b>Result</b><br>
+status: 200 OK<br>
+Pragma: no-cache<br>
+Date: Thu, 04 May 2017 16:31:34 GMT<br>
+Server: Microsoft-IIS/8.5<br>
+X-AspNet-Version: 4.0.30319<br>
+X-Powered-By: ASP.NET<br>
+Content-Type: application/json; charset=utf-8<br>
+Cache-Control: no-cache<br>
+Content-Length: 42<br>
+Expires: -1<br>
+
+{"Code":1,"Message":"Success","FicheNo":0}<br>
+<br>
+
+
+### CreateBankLogoRelation()
+
+<b>Headers</b><br>
+Host: http://localhost:81/api/Logo/CreateBankLogoRelation<br>
+Content-Type: application/json<br>
+Authorization: Basic YW50c29mdA==<br><br>
+
+<b>Body</b><br>
+{<br>
+	"RefBankId": 1,<br>
+	"BankDefinition": "ING Bank"<br>
 }<br>
 <b>Result</b><br>
 status: 200 OK<br>
