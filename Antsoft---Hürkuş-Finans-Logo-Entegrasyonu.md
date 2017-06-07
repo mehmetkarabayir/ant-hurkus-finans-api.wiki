@@ -26,6 +26,7 @@ Uygulama arayüzüne aktarılacak olan VİRMAN işlemlerinin oluşturulmasında 
 <b>AuthCode</b> : İşlem tipi bilgisi (Ör: Virman)<br>
 <b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli İşBankası>Garanti Virman İşlemi)<br>
 <b>FinanceFicheType</b> : Talimat adı. <br>
+<b>InstructionNo</b> : Hürkuş Finans programında tutulan kullanıcıların görebildiği Talimat Numarası bilgisi.<br>
 <b>VirmanLines</b> : Virman işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>VirmanLines Sınıfı</b><br>
@@ -47,6 +48,7 @@ Uygulama arayüzüne aktarılacak olan HAVALE & EFT işlemlerinin oluşturulmas�
 <b>AuthCode</b> : İşlem tipi bilgisi (Ör: GELEN HAVALE)<br>
 <b>Description</b> : İşlem açıklaması (Ör: 04.05.2017 tarihli Gelen Havale İşlemi)<br>
 <b>FinanceFicheType</b> : Talimat adı.<br>
+<b>InstructionNo</b> : Hürkuş Finans programında tutulan kullanıcıların görebildiği Talimat Numarası bilgisi.<br>
 <b>HavaleEftLines</b> : Havale & EFT işlemlerinin detay bilgilerinin tutulduğu jenerik liste türüdür. İçerisinde birden fazla veri olabilir.<br><br>
 
 <b>HavaleEftLines Sınıfı</b><br>
@@ -112,6 +114,7 @@ Authorization: Basic YW50c29mdA==<br><br>
 	"AuxilCode": "GÜLŞAH",<br>
 	"AuthCode": "VİRMAN",<br>
 	"Description": "23/01 VİRMAN BURGANBANK",<br>
+        "InstructionNo": "A1512",<br>
 	"Lines": [{<br>
 		"FinanceAccountId": 101,<br>
 		"Description": "DENİZBANK EFT",<br>
@@ -158,6 +161,7 @@ Authorization: Basic YW50c29mdA==<br><br>
 	"AuxilCode": "GÜLŞAH",<br>
 	"AuthCode": "GELEN",<br>
 	"Description": "23/01 GELEN HAVALELER AKBANK",<br>
+        "InstructionNo": "A1512",<br>
 	"Lines": [{<br>
 		"FinanceAccountId": 118,<br>
 		"ArpCode": 1265,<br>
